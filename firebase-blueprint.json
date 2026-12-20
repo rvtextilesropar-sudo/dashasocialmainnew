@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public display profile for a signed-in studio user (non-PII).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII isolated from public user documents.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "updatedAt"]
+    },
+    "MediaRetentionSetting": {
+      "title": "MediaRetentionSetting",
+      "description": "Per-user local auto-delete retention policy synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "retentionDays": {
+          "type": "integer",
+          "description": "Days to keep generated media locally (1-365)."
+        },
+        "cleanGenerated": { "type": "boolean" },
+        "cleanCarousels": { "type": "boolean" },
+        "cleanAudio": { "type": "boolean" },
+        "cleanExports": { "type": "boolean" },
+        "cleanPreviews": { "type": "boolean" },
+        "cleanTemporary": { "type": "boolean" },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "enabled",
+        "retentionDays",
+        "cleanGenerated",
+        "cleanCarousels",
+        "cleanAudio",
+        "cleanExports",
+        "cleanPreviews",
+        "cleanTemporary",
+        "updatedAt"
+      ]
+    },
+    "SocialAccountMeta": {
+      "title": "SocialAccountMeta",
+      "description": "Non-secret social channel metadata synced for cross-device visibility (no tokens).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["youtube", "facebook", "instagram", "twitter"]
+        },
+        "accountLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "handle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "languageScope": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "dailyCap": {
+          "type": "integer"
+        },
+        "isEnabled": {
+          "type": "boolean"
+        },
+        "healthStatus": {
+          "type": "string",
+          "enum": ["healthy", "warning", "paused", "unconfigured"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "platform",
+        "accountLabel",
+        "handle",
+        "languageScope",
+        "dailyCap",
+        "isEnabled",
+        "healthStatus",
+        "updatedAt"
+      ]
+    },
+    "PublishAttemptLog": {
+      "title": "PublishAttemptLog",
+      "description": "Sanitized publish attempt audit trace stored in Firestore (no secrets or URLs with tokens).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["live", "dry_run", "simulation"]
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["youtube", "facebook", "instagram", "twitter"]
+        },
+        "accountLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["RUNNING", "PUBLISHED", "SIMULATED_OK", "SKIPPED", "RETRYING", "FAILED", "POLICY_STOPPED"]
+        },
+        "errorClass": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "latencyMs": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "correlationId",
+        "mode",
+        "platform",
+        "accountLabel",
+        "title",
+        "status",
+        "errorClass",
+        "latencyMs",
+        "createdAt"
+      ]
+    },
+    "AutomationRunSummary": {
+      "title": "AutomationRunSummary",
+      "description": "Compact summary snapshot of a fleet simulation or daily automation run.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateIst": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "totalAccounts": {
+          "type": "integer"
+        },
+        "simulatedOk": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "runId", "dateIst", "totalAccounts", "simulatedOk", "failed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public display profile for a user (no PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner/admin-only private PII document."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/MediaRetentionSetting" },
+      "description": "Owner-scoped media retention settings."
+    },
+    "/users/{userId}/socialAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/SocialAccountMeta" },
+      "description": "Owner-scoped non-secret social account metadata."
+    },
+    "/users/{userId}/publishLogs/{logId}": {
+      "schema": { "$ref": "#/entities/PublishAttemptLog" },
+      "description": "Owner-scoped sanitized publish attempt audit traces."
+    },
+    "/users/{userId}/automationRuns/{runId}": {
+      "schema": { "$ref": "#/entities/AutomationRunSummary" },
+      "description": "Owner-scoped automation run summaries."
+    }
+  }
+}

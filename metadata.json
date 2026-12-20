@@ -1,0 +1,6 @@
+{
+  "name": "Dashamarg Astrology Content Factory",
+  "description": "Deterministic Vedic astrology calculation, Panchang, Rashifal, numerology, script uniqueness, and programmatic video rendering studio for Dashamarg.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

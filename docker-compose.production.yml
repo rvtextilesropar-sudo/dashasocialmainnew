@@ -1,0 +1,91 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dashamarg}
+      POSTGRES_USER: ${POSTGRES_USER:-dashamarg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dashamarg}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      WORKER_ROLE: web
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - dashamarg_storage:/app/storage
+
+  publish-worker:
+    build: .
+    restart: unless-stopped
+    command: ["npx", "tsx", "src/server/workers/entrypoint.ts"]
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      WORKER_ROLE: publish
+      REDIS_URL: redis://redis:6379
+      YT_WORKER_CONCURRENCY: "3"
+      FB_WORKER_CONCURRENCY: "4"
+      IG_WORKER_CONCURRENCY: "3"
+      X_WORKER_CONCURRENCY: "2"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - dashamarg_storage:/app/storage
+
+  render-worker:
+    build: .
+    restart: unless-stopped
+    command: ["npx", "tsx", "src/server/workers/entrypoint.ts"]
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      WORKER_ROLE: render
+      REDIS_URL: redis://redis:6379
+      RENDER_WORKER_CONCURRENCY: "2"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - dashamarg_storage:/app/storage
+
+volumes:
+  pg_data:
+  redis_data:
+  dashamarg_storage:

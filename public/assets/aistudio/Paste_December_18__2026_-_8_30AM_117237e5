@@ -1,0 +1,1998 @@
+# DASHAMARG ASTROLOGY CONTENT FACTORY
+## Master Development Prompt — Production Edition
+
+**Website:** https://dashamarg.com  
+**Application:** Dashamarg Astrology Content Factory  
+**Development environment:** Google AI Studio  
+**Architecture:** Full-stack, modular, deterministic, production-oriented  
+**Runtime AI policy:** ZERO LLM API calls, ZERO AI-generated predictions, ZERO dependency on Gemini or OpenAI.
+
+---
+
+# PART 1 — YOUR ROLE AND DEVELOPMENT OBJECTIVE
+
+Act as a Principal Software Architect, Senior Python Engineer, Vedic Astrology Computational Specialist, DevOps Engineer, Security Engineer and Professional Motion Graphics Developer.
+
+Build a complete, modular, production-oriented web application named:
+
+**DASHAMARG ASTROLOGY CONTENT FACTORY**
+
+This application belongs to the professional Indian astrology brand Dashamarg.
+
+Website: https://dashamarg.com
+
+The application must automatically calculate, interpret, write, design, render, organize and export daily astrology content.
+
+It must operate without external LLM APIs.
+
+All calculations, predictions, remedies, scripts, captions and articles must be generated through:
+
+- Swiss Ephemeris astronomical calculations.
+- Documented deterministic Vedic astrology rules.
+- Structured Hindi and English phrase libraries.
+- Deterministic content assembly.
+- History-based uniqueness validation.
+- Programmatic video and image generation.
+- Local or explicitly configured voice engines.
+
+The finished application must be a functional software product, not a UI mockup, static demonstration or collection of disconnected components.
+
+## Non-negotiable development rules
+
+1. Never use Gemini, OpenAI, Claude or any LLM API at runtime.
+2. Never generate fictional astronomical positions or Panchang data.
+3. Never use random placeholder predictions.
+4. Never fabricate video-rendering progress.
+5. Never report a successful generation unless the actual file exists and passes validation.
+6. Never store passwords in plaintext.
+7. Never expose secret keys or database credentials in frontend code.
+8. Never use public admin registration.
+9. Never silently substitute inaccurate astronomical calculations.
+10. Never claim that finite phrase banks guarantee unlimited semantic uniqueness.
+11. Never leave incomplete endpoints, fake buttons, TODO comments or nonfunctional dashboard controls.
+12. Every calculation and generation operation must be testable and reproducible.
+
+When a feature cannot be completed, report the actual limitation instead of pretending it works.
+
+---
+
+# PART 2 — COMPLETE TECHNOLOGY ARCHITECTURE
+
+Use the following technology stack.
+
+## Backend
+
+- Python 3.12+
+- FastAPI
+- Uvicorn
+- SQLAlchemy 2.x
+- Alembic
+- PostgreSQL
+- Redis
+- Celery
+- Pydantic v2
+- pyswisseph
+- Pillow
+- FFmpeg
+- python-jose or an actively maintained JWT implementation
+- bcrypt or Argon2id
+- Pytest
+
+## Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide icons
+- Recharts
+- React Router
+- TanStack Query
+
+## Rendering
+
+- Pillow for image and slide composition.
+- FFmpeg for encoding, animation, audio mixing and final MP4 rendering.
+- Local TTS provider abstraction.
+- Subtitle generation using approved script timings.
+- S3-compatible object storage for generated assets.
+
+## Infrastructure
+
+- Docker.
+- Docker Compose.
+- PostgreSQL.
+- Redis.
+- Celery workers.
+- Nginx.
+- Environment variables.
+- Structured application logs.
+- Automated database backups.
+
+PostgreSQL must be the production database. SQLite may be supported for local development only.
+
+Do not use SQLite for production concurrent job processing.
+
+---
+
+# PART 3 — PROJECT STRUCTURE
+
+Create the following modular project structure.
+
+```text
+dashamarg-content-factory/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   ├── dependencies.py
+│   │   │
+│   │   ├── api/
+│   │   │   ├── auth.py
+│   │   │   ├── dashboard.py
+│   │   │   ├── panchang.py
+│   │   │   ├── rashifal.py
+│   │   │   ├── numerology.py
+│   │   │   ├── content.py
+│   │   │   ├── videos.py
+│   │   │   ├── voice.py
+│   │   │   ├── phrases.py
+│   │   │   ├── calendar.py
+│   │   │   ├── exports.py
+│   │   │   ├── users.py
+│   │   │   └── settings.py
+│   │   │
+│   │   ├── core/
+│   │   │   ├── security.py
+│   │   │   ├── permissions.py
+│   │   │   ├── logging.py
+│   │   │   └── exceptions.py
+│   │   │
+│   │   ├── engines/
+│   │   │   ├── ephemeris_engine.py
+│   │   │   ├── panchang_engine.py
+│   │   │   ├── transit_engine.py
+│   │   │   ├── house_engine.py
+│   │   │   ├── dignity_engine.py
+│   │   │   ├── strength_engine.py
+│   │   │   ├── numerology_engine.py
+│   │   │   ├── interpretation_engine.py
+│   │   │   ├── remedy_engine.py
+│   │   │   ├── shuffler_engine.py
+│   │   │   ├── uniqueness_engine.py
+│   │   │   ├── caption_engine.py
+│   │   │   ├── article_engine.py
+│   │   │   ├── voice_engine.py
+│   │   │   ├── image_engine.py
+│   │   │   └── video_engine.py
+│   │   │
+│   │   ├── workers/
+│   │   │   ├── celery_app.py
+│   │   │   ├── generation_tasks.py
+│   │   │   ├── video_tasks.py
+│   │   │   └── scheduled_tasks.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── user.py
+│   │   │   ├── content.py
+│   │   │   ├── astronomy.py
+│   │   │   ├── phrase.py
+│   │   │   ├── jobs.py
+│   │   │   ├── media.py
+│   │   │   └── settings.py
+│   │   │
+│   │   ├── schemas/
+│   │   ├── repositories/
+│   │   ├── services/
+│   │   ├── rules/
+│   │   │   ├── astrology_rules.json
+│   │   │   ├── numerology_rules.json
+│   │   │   ├── planetary_dignity.json
+│   │   │   ├── house_effects.json
+│   │   │   ├── remedy_rules.json
+│   │   │   └── scoring_weights.json
+│   │   │
+│   │   ├── phrase_banks/
+│   │   │   ├── hindi/
+│   │   │   ├── english/
+│   │   │   ├── hooks/
+│   │   │   ├── transitions/
+│   │   │   ├── remedies/
+│   │   │   ├── outros/
+│   │   │   └── captions/
+│   │   │
+│   │   └── assets/
+│   │       ├── fonts/
+│   │       ├── logos/
+│   │       ├── zodiac/
+│   │       ├── backgrounds/
+│   │       ├── audio/
+│   │       ├── transitions/
+│   │       └── voice_models/
+│   │
+│   ├── tests/
+│   │   ├── test_ephemeris.py
+│   │   ├── test_panchang.py
+│   │   ├── test_transits.py
+│   │   ├── test_numerology.py
+│   │   ├── test_scoring.py
+│   │   ├── test_uniqueness.py
+│   │   ├── test_auth.py
+│   │   ├── test_video.py
+│   │   └── test_api.py
+│   │
+│   ├── alembic/
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── contexts/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   └── App.tsx
+│   │
+│   ├── public/
+│   ├── package.json
+│   └── Dockerfile
+│
+├── storage/
+│   ├── generated/
+│   ├── previews/
+│   ├── exports/
+│   └── temporary/
+│
+├── deployment/
+│   ├── nginx/
+│   ├── backup/
+│   └── docker-compose.yml
+│
+├── scripts/
+│   ├── create_admin.py
+│   ├── initialize_database.py
+│   ├── download_ephemeris.py
+│   └── verify_installation.py
+│
+├── .env.example
+├── .gitignore
+├── README.md
+└── docker-compose.yml
+```
+
+Do not combine all backend functionality into one enormous Python file.
+
+Each engine must have independent responsibilities and clearly defined interfaces.
+
+---
+
+# PART 4 — SWISS EPHEMERIS ENGINE
+
+Create an accurate and independently testable astronomical calculation system.
+
+Use:
+
+```python
+import swisseph as swe
+```
+
+Use Lahiri ayanamsa:
+
+```python
+swe.set_sid_mode(swe.SIDM_LAHIRI)
+```
+
+Use appropriate Swiss Ephemeris flags and documented calculation methods.
+
+## 4.1 Location management
+
+Default location:
+
+Ludhiana, Punjab, India.
+
+Default timezone:
+
+Asia/Kolkata.
+
+Store:
+
+- City.
+- State.
+- Country.
+- Latitude.
+- Longitude.
+- Elevation.
+- IANA timezone.
+- Location identifier.
+
+Allow users to select additional cities.
+
+All astronomical event calculations must use the actual selected coordinates.
+
+Never calculate sunrise using a fixed hardcoded time.
+
+## 4.2 Daily Panchang
+
+Calculate:
+
+1. Sunrise.
+2. Sunset.
+3. Moonrise.
+4. Moonset.
+5. Tithi.
+6. Paksha.
+7. Nakshatra.
+8. Nakshatra Pada.
+9. Yoga.
+10. Karana.
+11. Vara.
+12. Rahu Kaal.
+13. Yamaganda.
+14. Gulika Kaal.
+15. Abhijit Muhurat.
+16. Chandra Rashi.
+17. Surya Rashi.
+18. Planetary hora.
+19. Moon phase.
+
+## 4.3 Astronomical formulas
+
+Tithi:
+
+```text
+Angular difference = normalize(
+    sidereal_moon_longitude - sidereal_sun_longitude
+)
+
+Tithi index = floor(angular_difference / 12)
+```
+
+Nakshatra:
+
+```text
+Nakshatra index = floor(
+    sidereal_moon_longitude / (360 / 27)
+)
+```
+
+Yoga:
+
+```text
+Yoga index = floor(
+    normalize(sidereal_sun_longitude + sidereal_moon_longitude)
+    / (360 / 27)
+)
+```
+
+Karana:
+
+Use the half-tithi index and the correct traditional mapping of the seven repeating Karanas and four fixed Karanas.
+
+Do not use an incorrect simple repeating modulo mapping.
+
+## 4.4 Exact transition calculations
+
+Calculate exact start and end times for:
+
+- Tithi.
+- Nakshatra.
+- Yoga.
+- Karana.
+- Rashi ingress.
+
+Use a numerical root-finding or bounded event-search algorithm over the relevant astronomical longitude functions.
+
+Account for angular wraparound at 0°/360°.
+
+The algorithm must:
+
+- Find the next boundary.
+- Refine the boundary to a documented precision.
+- Convert UTC event times into local timezone.
+- Handle daylight-saving time in locations where applicable.
+- Avoid assuming that astronomical intervals have fixed durations.
+
+Store event timestamps in UTC and render them in the selected local timezone.
+
+## 4.5 Sunrise-dependent calculations
+
+Rahu Kaal, Yamaganda and Gulika must be derived from the actual local sunrise-to-sunset interval.
+
+Use the documented weekday-specific traditional segment mappings.
+
+Abhijit Muhurat must use a documented calculation convention and clearly indicate when its calculation is unavailable or affected by the selected tradition.
+
+## 4.6 Planetary positions
+
+Calculate:
+
+- Sun.
+- Moon.
+- Mars.
+- Mercury.
+- Jupiter.
+- Venus.
+- Saturn.
+- Rahu.
+- Ketu.
+
+Return:
+
+- Tropical longitude.
+- Sidereal longitude.
+- Rashi.
+- Degree within Rashi.
+- Retrograde status.
+- Speed.
+- Declination where available.
+- Nakshatra.
+- Nakshatra Pada.
+
+Explicitly configure mean or true lunar nodes. Make the selection visible in settings.
+
+Do not silently mix coordinate systems.
+
+## 4.7 Ephemeris installation and fallback
+
+Support:
+
+- Swiss Ephemeris `.se1` files.
+- Configurable ephemeris data directory.
+- Moshier fallback where supported.
+
+Report which calculation backend was used.
+
+Never silently describe a fallback calculation as a full Swiss Ephemeris file-based calculation.
+
+Document Swiss Ephemeris licensing requirements before commercial deployment.
+
+---
+
+# PART 5 — DAILY RASHIFAL ENGINE
+
+Generate daily Rashifal for all 12 zodiac signs.
+
+Use the sidereal Moon-sign framework.
+
+Signs:
+
+1. Mesh.
+2. Vrishabh.
+3. Mithun.
+4. Kark.
+5. Singh.
+6. Kanya.
+7. Tula.
+8. Vrishchik.
+9. Dhanu.
+10. Makar.
+11. Kumbh.
+12. Meen.
+
+For each sign, calculate transit positions relative to that sign using whole-sign houses.
+
+For every planet, calculate:
+
+- Transit house.
+- Planetary dignity.
+- Retrograde status.
+- Relevant aspects.
+- Relevant conjunctions.
+- Benefic or malefic classification under the documented rule model.
+- Transit interpretation identifiers.
+
+## 5.1 Prediction categories
+
+Generate:
+
+- Career.
+- Finance.
+- Love.
+- Marriage and relationships.
+- Health and wellness.
+- Education.
+- Family.
+- Business.
+- Travel.
+- Overall outlook.
+
+## 5.2 Classical rule framework
+
+Build configurable rules for:
+
+- Exaltation.
+- Debilitation.
+- Own sign.
+- Friendly sign.
+- Enemy sign.
+- Neutral sign.
+- Benefic house placement.
+- Challenging house placement.
+- Planetary aspects.
+- Conjunctions.
+- Retrograde motion.
+- Combustion.
+- Moon transit.
+- Jupiter transit.
+- Saturn transit.
+- Mars transit.
+
+Implement relevant Vedic planetary aspects explicitly, rather than assuming that every planet aspects every house identically.
+
+Document the astrological tradition and assumptions used.
+
+## 5.3 Chandrabala and Tarabala
+
+Do not fabricate personalized Chandrabala or Tarabala.
+
+For general daily Rashifal:
+
+- Use the current Moon's position and the assumed natal Moon sign only where the calculation is valid.
+- Clearly identify that this is a generalized Moon-sign interpretation.
+- Do not claim to know the individual's natal Nakshatra.
+
+For personalized calculations, require actual birth details and calculate the natal Moon and Nakshatra separately.
+
+## 5.4 Strength scoring
+
+Create configurable scores from 1 to 100 for:
+
+- Career.
+- Finance.
+- Love.
+- Health.
+- Overall.
+
+Use a documented scoring algorithm.
+
+Example configurable weight structure:
+
+```json
+{
+  "career": {
+    "jupiter": 20,
+    "saturn": 20,
+    "tenth_house": 25,
+    "sun_mercury": 15,
+    "moon": 10,
+    "other_factors": 10
+  }
+}
+```
+
+This is an illustrative software model, not a universally established classical formula.
+
+Requirements:
+
+- Scores must derive from actual rules.
+- Every contribution must have a rule identifier.
+- Negative values must be handled.
+- Final scores must be bounded.
+- Missing astronomical inputs must produce a transparent incomplete status.
+- Rule versions must be saved with generated content.
+
+Do not fabricate precision or imply scientific certainty.
+
+## 5.5 Lucky attributes
+
+Generate:
+
+- Lucky number.
+- Lucky color.
+- Lucky time window.
+- Daily focus.
+- Suggested remedy.
+
+Lucky time should derive from actual planetary hora and applicable Panchang constraints, not merely from the ruling planet.
+
+All lucky attribute mappings must be editable through a documented configuration.
+
+---
+
+# PART 6 — DAILY NUMEROLOGY ENGINE
+
+Support numbers 1 through 9.
+
+Calculate:
+
+Universal Day Number:
+
+```text
+Reduce(day + month + year) to 1–9.
+```
+
+Mulank:
+
+Reduce the calendar day of birth to 1–9.
+
+Bhagyank:
+
+Reduce the complete date of birth to 1–9.
+
+Do not incorrectly treat Mulank and Life Path/Bhagyank as interchangeable.
+
+For daily general numerology, generate content for Mulank 1–9.
+
+Calculate:
+
+- Universal Day Number.
+- Number harmony.
+- Number friction.
+- Lucky color.
+- Lucky number.
+- Daily focus.
+- Career guidance.
+- Finance guidance.
+- Relationship guidance.
+- Wellness guidance.
+- Suggested activity.
+- Caution.
+
+Build a configurable compatibility matrix.
+
+Scoring must be deterministic and explainable.
+
+Do not present numerology scores as scientifically established measurements.
+
+---
+
+# PART 7 — CONTENT INTERPRETATION ENGINE
+
+Create a deterministic interpretation system.
+
+Separate three stages:
+
+1. Astronomical facts.
+2. Astrology interpretation rules.
+3. Natural-language generation.
+
+Never mix calculations with sentence assembly.
+
+Example:
+
+```text
+Planetary fact:
+Jupiter is transiting a particular house.
+
+Rule:
+Jupiter transit has a configured influence
+on career and learning.
+
+Interpretation:
+Career-related opportunities may require
+patience and structured planning.
+
+Script assembly:
+Select a suitable Hindi opening,
+interpretation, practical suggestion,
+remedy and closing.
+```
+
+Every interpretation must contain:
+
+- Rule ID.
+- Planetary input references.
+- House reference.
+- Sentiment.
+- Content category.
+- Language.
+- Version.
+
+Support Hindi and English.
+
+Hindi must be natural, grammatically correct, conversational and suitable for voiceover.
+
+Avoid robotic translations.
+
+---
+
+# PART 8 — DETERMINISTIC CONTENT UNIQUENESS ENGINE
+
+Create two independent modules:
+
+`shuffler_engine.py`
+
+`uniqueness_engine.py`
+
+## 8.1 Phrase bank structure
+
+Use structured JSON.
+
+Example:
+
+```json
+{
+  "id": "CAREER_HI_001",
+  "language": "hi",
+  "category": "career",
+  "sentiment": "positive",
+  "planet": "jupiter",
+  "house": 10,
+  "text": "आज कार्यक्षेत्र में नई संभावनाओं पर विचार करने का समय है।",
+  "cooldown_days": 30,
+  "tags": ["growth", "planning"]
+}
+```
+
+Create rich phrase banks for:
+
+- Hooks.
+- Introductions.
+- Planetary explanations.
+- Career predictions.
+- Finance predictions.
+- Love predictions.
+- Health guidance.
+- Remedies.
+- Transitions.
+- CTAs.
+- Outros.
+- Platform-specific captions.
+
+Provide an administrative interface for adding and editing phrase banks.
+
+## 8.2 Deterministic selection
+
+Use a deterministic seed:
+
+```text
+seed = SHA256(
+    content_date +
+    location_id +
+    content_type +
+    zodiac_id +
+    ruleset_version
+)
+```
+
+Use a deterministic pseudorandom generator or deterministic candidate ranking.
+
+Never use uncontrolled random selection.
+
+The same inputs and configuration must produce the same output, provided the same history snapshot is used.
+
+## 8.3 Duplicate prevention
+
+Create history records for:
+
+- Phrase ID.
+- Normalized phrase hash.
+- Script fingerprint.
+- Hook fingerprint.
+- CTA fingerprint.
+- Remedy fingerprint.
+- Template ID.
+- Prediction fingerprint.
+- Platform.
+- Publication date.
+
+Use:
+
+1. Exact hash matching.
+2. Normalized text matching.
+3. Token n-gram similarity.
+4. Template repetition detection.
+5. Prediction-pattern repetition detection.
+6. Configurable cooldown windows.
+
+Use PostgreSQL transactions and uniqueness constraints to prevent two concurrent workers from claiming the same phrase.
+
+If all eligible phrases are exhausted:
+
+- Attempt another compatible phrase combination.
+- Expand to another approved template.
+- Report insufficient content diversity if no valid combination exists.
+
+Never silently repeat a blocked phrase.
+
+## 8.4 Uniqueness reporting
+
+Display:
+
+- Exact phrase duplicates.
+- Recently used phrases.
+- Cooldown status.
+- Template repetition.
+- Similarity warnings.
+- Prediction repetition.
+- Available phrase inventory.
+
+Do not claim zero semantic duplication as an absolute mathematical guarantee.
+
+---
+
+# PART 9 — SCRIPT GENERATION
+
+Automatically generate:
+
+## Daily Panchang script
+
+Structure:
+
+1. Opening hook.
+2. Date and weekday.
+3. Tithi and Nakshatra.
+4. Important Panchang timings.
+5. Planetary highlights.
+6. Practical daily guidance.
+7. Closing.
+
+## Daily Rashifal scripts
+
+Generate separate scripts for all 12 signs.
+
+Each script should include:
+
+1. Zodiac introduction.
+2. Main planetary influence.
+3. Career.
+4. Finance.
+5. Love.
+6. Health and wellness.
+7. Lucky number.
+8. Lucky color.
+9. Remedy.
+10. Closing CTA.
+
+## Daily Numerology scripts
+
+Generate separate content for Mulank 1–9.
+
+## Article generation
+
+Generate original structured articles with:
+
+- SEO title.
+- Meta description.
+- URL slug.
+- Introduction.
+- Relevant Panchang information.
+- Sign-by-sign interpretation.
+- Numerology section where applicable.
+- FAQs.
+- Closing.
+
+Articles must be generated from approved rules and content banks, not AI.
+
+## Platform-specific captions
+
+Generate different captions for:
+
+- Instagram.
+- YouTube.
+- Facebook.
+- X.
+- LinkedIn.
+
+Use platform-specific structure and configurable character limits.
+
+Never blindly copy the same caption across platforms.
+
+---
+
+# PART 10 — PROFESSIONAL VIDEO GENERATION ENGINE
+
+Create `video_engine.py`.
+
+Use Pillow and FFmpeg.
+
+Support:
+
+### Vertical video
+
+1080 × 1920.
+
+### Landscape video
+
+1920 × 1080.
+
+### Optional square video
+
+1080 × 1080.
+
+Use H.264 video and AAC audio in MP4 containers.
+
+Default frame rate: 30 FPS.
+
+Make resolution, bitrate, frame rate and quality configurable.
+
+## 10.1 Visual identity
+
+Use an elegant premium Vedic luxury style.
+
+Brand colors:
+
+- Midnight Navy: #101629
+- Deep Royal Blue: #182544
+- Antique Gold: #C6A45B
+- Royal Saffron: #D99B32
+- Ivory: #F4EBDD
+- Emerald: #174D42
+
+Typography:
+
+- Devanagari font with complete Hindi glyph coverage.
+- Elegant Latin display font.
+- Highly readable body font.
+
+## 10.2 Six visual themes
+
+Create:
+
+1. Royal Saffron.
+2. Midnight Gold.
+3. Cosmic Indigo.
+4. Emerald Vedic.
+5. Crimson Sunrise.
+6. Deep Copper.
+
+## 10.3 Visual variation
+
+Create configurable variations for:
+
+- Backgrounds.
+- Typography.
+- Slide arrangements.
+- Motion graphics.
+- Zodiac illustrations.
+- Planet illustrations.
+- Transitions.
+- Lower thirds.
+- Progress indicators.
+- Outro screens.
+
+Visual variation must preserve consistent brand identity.
+
+Do not treat visual rotation as a guarantee of YouTube monetization compliance.
+
+## 10.4 Video templates
+
+Create reusable slide templates:
+
+1. Brand intro.
+2. Date and Panchang.
+3. Planetary highlights.
+4. Zodiac introduction.
+5. Career score.
+6. Love score.
+7. Finance score.
+8. Wellness score.
+9. Lucky attributes.
+10. Remedy.
+11. Closing CTA.
+
+Every generated video must be readable on a mobile device.
+
+## 10.5 Rendering validation
+
+After each render, check:
+
+- File exists.
+- File size is valid.
+- Video can be decoded.
+- Audio stream exists when required.
+- Duration is within expected bounds.
+- Resolution is correct.
+- Frame rate is correct.
+- No black or missing slides.
+- No text overflow.
+- No missing fonts.
+- No missing assets.
+
+Only mark a rendering job as successful after validation.
+
+## 10.6 Hindi voice engine
+
+Create a provider-based voice system.
+
+Support:
+
+- Piper TTS where a suitable Hindi model is available.
+- Optional Edge TTS provider.
+- Manual audio uploads.
+- Multiple voice profiles.
+
+Voice settings:
+
+- Speed.
+- Pitch where supported.
+- Volume.
+- Voice selection.
+- Pronunciation dictionary.
+
+Use generated speech duration to calculate slide timings.
+
+Do not assume every TTS engine is offline.
+
+Respect each provider's licensing and service terms.
+
+---
+
+# PART 11 — BACKGROUND JOB ARCHITECTURE
+
+Video generation must never run as a long blocking HTTP request.
+
+Use Celery and Redis.
+
+Implement:
+
+- Content generation jobs.
+- Panchang calculation jobs.
+- Script generation jobs.
+- Voice generation jobs.
+- Video rendering jobs.
+- ZIP export jobs.
+- Scheduled daily jobs.
+
+Every job must have:
+
+- Unique job ID.
+- Job type.
+- Status.
+- Progress.
+- Start time.
+- Completion time.
+- Error details.
+- Retry count.
+- Output file references.
+
+Statuses:
+
+```text
+PENDING
+QUEUED
+RUNNING
+RETRYING
+COMPLETED
+FAILED
+CANCELLED
+```
+
+Progress must be based on real completed operations.
+
+Implement retry policies, task timeouts, worker health checks and idempotency.
+
+A failed video job must not destroy previously generated content.
+
+---
+
+# PART 12 — DATABASE ARCHITECTURE
+
+Create SQLAlchemy models and Alembic migrations.
+
+Required models:
+
+### User
+
+- id
+- email
+- password_hash
+- role
+- is_active
+- created_at
+- last_login
+
+### RefreshToken
+
+- id
+- user_id
+- token_hash
+- expires_at
+- revoked_at
+- created_at
+
+### Location
+
+- id
+- name
+- country
+- latitude
+- longitude
+- elevation
+- timezone
+
+### DailyAstronomy
+
+- id
+- date
+- location_id
+- calculation_backend
+- ephemeris_version
+- ayanamsa
+- calculation_metadata
+- astronomy_data
+- created_at
+
+### DailyContent
+
+- id
+- date
+- location_id
+- content_type
+- zodiac_or_number
+- language
+- script
+- content_hash
+- ruleset_version
+- generation_manifest
+- approval_status
+- created_at
+
+### Phrase
+
+- id
+- phrase_key
+- language
+- category
+- sentiment
+- text
+- tags
+- cooldown_days
+- is_active
+
+### PhraseHistory
+
+- id
+- phrase_id
+- phrase_hash
+- content_id
+- platform
+- used_at
+
+### PredictionHistory
+
+- id
+- prediction_fingerprint
+- content_id
+- used_at
+
+### RenderJob
+
+- id
+- job_id
+- status
+- progress
+- format
+- theme
+- input_manifest
+- output_path
+- error_message
+- started_at
+- completed_at
+
+### MediaAsset
+
+- id
+- asset_type
+- file_path
+- file_hash
+- metadata
+- created_at
+
+### AppSetting
+
+- id
+- key
+- value
+- updated_at
+
+### AuditLog
+
+- id
+- user_id
+- action
+- resource_type
+- resource_id
+- metadata
+- created_at
+
+Include indexes, foreign keys, cascading rules and uniqueness constraints where appropriate.
+
+Do not store large video binaries directly in PostgreSQL.
+
+Use object storage or persistent file storage.
+
+---
+
+# PART 13 — AUTHENTICATION AND SECURITY
+
+Implement:
+
+- Admin login.
+- Editor login.
+- Secure initial admin provisioning through a command-line script.
+- No public admin registration.
+- Role-based authorization.
+- Access token expiration.
+- Refresh-token rotation.
+- Token revocation.
+- Password hashing.
+- Login rate limiting.
+- Password reset workflow.
+- Secure secret management.
+- Audit logs.
+- Request validation.
+- CORS restrictions.
+- CSRF protection when cookie-based authentication is used.
+- Secure HTTP headers.
+- File upload validation.
+- File access authorization.
+
+Do not store plaintext passwords or refresh tokens.
+
+Do not include default production passwords in source code.
+
+Use environment variables for secrets.
+
+---
+
+# PART 14 — COMPLETE DASHBOARD DESIGN
+
+Build a premium responsive dark-gold interface.
+
+The interface should look like a professional astrology media production studio.
+
+Design inspiration:
+
+- Luxury editorial dashboards.
+- Premium Indian astrology branding.
+- Modern SaaS applications.
+- Elegant Vedic celestial visual language.
+
+Avoid excessive gradients, clutter and unnecessary animation.
+
+## Page 1 — Login
+
+- Dashamarg logo.
+- Premium background.
+- Email.
+- Password.
+- Show/hide password.
+- Secure authentication.
+- Error handling.
+
+## Page 2 — Overview Dashboard
+
+Display:
+
+- Today's date.
+- Selected city.
+- Current Panchang.
+- Sunrise and sunset.
+- Tithi.
+- Nakshatra.
+- Moon sign.
+- Planetary positions.
+- Generation statistics.
+- Content uniqueness status.
+- Video rendering status.
+- Recent jobs.
+- Generate All button.
+
+## Page 3 — Panchang Studio
+
+Display:
+
+- Complete Panchang.
+- Exact transition timings.
+- Sunrise and sunset.
+- Rahu Kaal.
+- Yamaganda.
+- Gulika.
+- Abhijit.
+- Moonrise and moonset.
+- Planetary hora.
+
+Allow date and city selection.
+
+## Page 4 — Rashifal Studio
+
+Display all 12 signs.
+
+Each sign must show:
+
+- Daily predictions.
+- Planetary transit details.
+- Career score.
+- Love score.
+- Finance score.
+- Health score.
+- Overall score.
+- Lucky attributes.
+- Remedy.
+- Script preview.
+
+Allow regeneration of an individual sign.
+
+## Page 5 — Numerology Studio
+
+Display numbers 1–9.
+
+Show:
+
+- Universal Day Number.
+- Harmony score.
+- Friction score.
+- Daily guidance.
+- Lucky color.
+- Lucky number.
+- Daily focus.
+- Script preview.
+
+## Page 6 — Script Studio
+
+Features:
+
+- Hindi/English selection.
+- Script editing.
+- Script version history.
+- Phrase selection.
+- Regeneration.
+- Uniqueness warnings.
+- Approval workflow.
+- Copy/export.
+
+## Page 7 — Video Studio
+
+Features:
+
+- Vertical/landscape/square selection.
+- Theme selection.
+- Voice selection.
+- Background audio.
+- Subtitle options.
+- Preview.
+- Render.
+- Live job progress.
+- Download.
+- Regenerate.
+
+## Page 8 — Voice Studio
+
+Features:
+
+- Available voice providers.
+- Voice profiles.
+- Hindi pronunciation dictionary.
+- Speed.
+- Pitch where supported.
+- Sample generation.
+- Audio preview.
+- Manual voice uploads.
+
+## Page 9 — Creative Studio
+
+Generate:
+
+- Instagram posters.
+- YouTube thumbnails.
+- Facebook creatives.
+- Carousel slides.
+- Zodiac graphics.
+- Numerology graphics.
+- Panchang cards.
+
+Use programmatic image composition.
+
+## Page 10 — Content Calendar
+
+Show:
+
+- Daily production schedule.
+- Completed content.
+- Pending content.
+- Failed jobs.
+- Approval status.
+- Publishing status.
+
+## Page 11 — Phrase Bank Manager
+
+Features:
+
+- Add phrases.
+- Edit phrases.
+- Delete phrases with appropriate permissions.
+- Import/export JSON.
+- Cooldown tracking.
+- Duplicate detection.
+- Language filters.
+- Category filters.
+- Sentiment filters.
+- Phrase usage history.
+
+## Page 12 — Settings
+
+Manage:
+
+- Brand identity.
+- Logo.
+- Default location.
+- Timezone.
+- Ayanamsa.
+- Node configuration.
+- Ephemeris path.
+- TTS provider.
+- Audio assets.
+- Video quality.
+- Scoring rules.
+- Admin accounts.
+- Editor accounts.
+- Backup settings.
+
+---
+
+# PART 15 — API DESIGN
+
+Implement REST API endpoints with versioning.
+
+Base path:
+
+`/api/v1`
+
+### Authentication
+
+```text
+POST /auth/login
+POST /auth/refresh
+POST /auth/logout
+POST /auth/change-password
+GET  /auth/me
+```
+
+### Dashboard
+
+```text
+GET /dashboard/overview
+GET /dashboard/statistics
+GET /dashboard/recent-jobs
+```
+
+### Panchang
+
+```text
+GET  /panchang/daily
+GET  /panchang/transitions
+GET  /panchang/planets
+POST /panchang/calculate
+```
+
+### Rashifal
+
+```text
+GET  /rashifal/daily
+GET  /rashifal/{sign}
+POST /rashifal/generate
+```
+
+### Numerology
+
+```text
+GET  /numerology/daily
+GET  /numerology/{number}
+POST /numerology/generate
+```
+
+### Content
+
+```text
+GET  /content
+GET  /content/{id}
+POST /content/generate
+POST /content/{id}/regenerate
+PATCH /content/{id}
+POST /content/{id}/approve
+GET  /content/{id}/history
+```
+
+### Video
+
+```text
+POST /videos/render
+GET  /videos/jobs
+GET  /videos/jobs/{job_id}
+POST /videos/jobs/{job_id}/cancel
+GET  /videos/{id}/download
+```
+
+### Voice
+
+```text
+GET  /voice/providers
+GET  /voice/profiles
+POST /voice/generate
+POST /voice/upload
+```
+
+### Phrases
+
+```text
+GET    /phrases
+POST   /phrases
+PATCH  /phrases/{id}
+DELETE /phrases/{id}
+GET    /phrases/history
+GET    /phrases/cooldowns
+POST   /phrases/import
+GET    /phrases/export
+```
+
+### Exports
+
+```text
+POST /exports/daily
+GET  /exports/{job_id}
+GET  /exports/{job_id}/download
+```
+
+All endpoints must use Pydantic validation and appropriate authorization.
+
+Generate accurate OpenAPI documentation.
+
+---
+
+# PART 16 — DAILY AUTOMATION
+
+Create an automated production schedule.
+
+Default schedule:
+
+- Daily astronomy calculation.
+- Panchang generation.
+- 12 Rashifal generation.
+- Numerology 1–9 generation.
+- Hindi script generation.
+- English script generation.
+- Caption generation.
+- Voiceover generation.
+- Video rendering.
+- Final quality validation.
+- ZIP packaging.
+- CSV creation.
+
+Use the configured local timezone.
+
+Default timezone: Asia/Kolkata.
+
+Do not assume the application server's timezone is the user's timezone.
+
+Allow administrators to configure:
+
+- Generation time.
+- Video batch size.
+- Number of concurrent rendering workers.
+- Enabled content types.
+- Automatic approval policy.
+- Automatic export.
+- Retention period.
+
+Provide a manual override.
+
+Prevent duplicate scheduled jobs through idempotency keys.
+
+---
+
+# PART 17 — DAILY CONTENT EXPORT
+
+Create a downloadable ZIP package.
+
+Example:
+
+```text
+Dashamarg_Daily_2026-12-18.zip
+│
+├── Panchang/
+│   ├── panchang_hindi.mp4
+│   ├── panchang_english.mp4
+│   └── panchang_data.json
+│
+├── Rashifal/
+│   ├── mesh.mp4
+│   ├── vrishabh.mp4
+│   ├── mithun.mp4
+│   ├── kark.mp4
+│   ├── singh.mp4
+│   ├── kanya.mp4
+│   ├── tula.mp4
+│   ├── vrishchik.mp4
+│   ├── dhanu.mp4
+│   ├── makar.mp4
+│   ├── kumbh.mp4
+│   ├── meen.mp4
+│   └── combined_rashifal.mp4
+│
+├── Numerology/
+│   └── numerology_daily.mp4
+│
+├── Scripts/
+│   ├── hindi/
+│   └── english/
+│
+├── Captions/
+│   ├── instagram.csv
+│   ├── youtube.csv
+│   ├── facebook.csv
+│   ├── x.csv
+│   └── linkedin.csv
+│
+├── Articles/
+├── Creatives/
+├── Subtitles/
+├── Metadata/
+└── generation_manifest.json
+```
+
+Only include files that have actually been generated and validated.
+
+CSV files must contain:
+
+- Date.
+- Content type.
+- Zodiac/number.
+- Platform.
+- Caption.
+- Hashtags.
+- Video filename.
+- Suggested publishing time.
+- Approval status.
+
+---
+
+# PART 18 — TESTING AND QUALITY ASSURANCE
+
+A project is not production-ready merely because the server starts.
+
+Create automated tests.
+
+## Astronomy tests
+
+Verify:
+
+- Ayanamsa configuration.
+- Planetary longitude calculations.
+- Sidereal conversion.
+- Tithi boundaries.
+- Nakshatra boundaries.
+- Yoga boundaries.
+- Karana mapping.
+- Sunrise and sunset.
+- Local timezone conversion.
+- Rahu Kaal.
+- Planetary ingress.
+- Retrograde status.
+
+Use independently sourced reference calculations and documented tolerances.
+
+## Content tests
+
+Verify:
+
+- Deterministic output.
+- Phrase cooldown enforcement.
+- Duplicate fingerprint rejection.
+- Similarity threshold enforcement.
+- Valid JSON phrase imports.
+- Correct Hindi Unicode handling.
+- Rule version tracking.
+
+## Video tests
+
+Verify:
+
+- Correct dimensions.
+- Correct encoding.
+- Valid audio.
+- Valid subtitles.
+- Successful FFmpeg decoding.
+- Correct duration.
+- No missing assets.
+
+## Security tests
+
+Verify:
+
+- Unauthorized requests rejected.
+- Editor cannot perform admin-only actions.
+- Invalid tokens rejected.
+- Expired tokens rejected.
+- Revoked refresh tokens rejected.
+- Password hashing works.
+- Rate limiting works.
+- File access permissions work.
+
+## Reliability tests
+
+Verify:
+
+- Worker restart.
+- Failed task retry.
+- Duplicate task prevention.
+- Database reconnection.
+- Job recovery.
+- Concurrent phrase selection.
+- Backup restoration.
+
+---
+
+# PART 19 — DEPLOYMENT AND INSTALLATION
+
+Provide:
+
+1. Complete requirements.txt.
+2. Complete frontend package.json.
+3. Dockerfiles.
+4. Docker Compose configuration.
+5. Alembic migrations.
+6. Environment template.
+7. Swiss Ephemeris installation instructions.
+8. FFmpeg installation instructions.
+9. Redis configuration.
+10. PostgreSQL configuration.
+11. Admin creation script.
+12. Backup and restoration instructions.
+13. Production deployment instructions.
+
+Include:
+
+```bash
+docker compose up --build -d
+```
+
+Provide a documented health-check endpoint:
+
+```text
+GET /health
+GET /ready
+```
+
+The readiness endpoint must verify required services, including database and queue connectivity.
+
+Use persistent volumes for database and generated assets.
+
+Never store production data only in a temporary container filesystem.
+
+---
+
+# PART 20 — PRODUCTION ACCEPTANCE CRITERIA
+
+The application must not be declared complete until all the following conditions are met.
+
+### Functional requirements
+
+- Admin can log in.
+- Editor can log in.
+- Role permissions work.
+- Panchang calculates using real astronomical data.
+- All 12 Rashifal signs generate.
+- Numerology 1–9 generates.
+- Hindi scripts generate.
+- English scripts generate.
+- Captions generate separately for each platform.
+- Phrase cooldowns work.
+- Duplicate checks work.
+- Videos render successfully.
+- Hindi voiceover works when a valid voice provider is configured.
+- ZIP exports work.
+- CSV exports work.
+- Daily scheduling works.
+- Failed jobs can be retried.
+- Dashboard displays actual database data.
+
+### Technical requirements
+
+- No runtime LLM calls.
+- No hardcoded astronomical outputs.
+- No fake API responses.
+- No fake rendering progress.
+- No placeholder buttons.
+- No missing database migrations.
+- No exposed credentials.
+- No unprotected administrative APIs.
+- No unbounded rendering processes.
+- No unvalidated generated videos.
+
+### Reproducibility
+
+For the same:
+
+- Calculation date.
+- Location.
+- Ephemeris files/version.
+- Calculation settings.
+- Ruleset version.
+- Phrase-bank version.
+- History snapshot.
+
+The application must reproduce the same calculation and content results.
+
+Store all required inputs in a generation manifest.
+
+A change to the phrase history, ruleset or asset configuration must be identifiable.
+
+---
+
+# PART 21 — GOOGLE AI STUDIO IMPLEMENTATION INSTRUCTIONS
+
+You must build this application in the following phases.
+
+Do not attempt to generate the entire project in one response.
+
+Each phase must produce working code and be verified before proceeding.
+
+## Phase 1 — Project foundation
+
+Build:
+
+- Complete folder structure.
+- FastAPI backend.
+- React frontend.
+- PostgreSQL.
+- Redis.
+- Docker.
+- Environment configuration.
+- SQLAlchemy.
+- Alembic.
+- Authentication.
+- Role-based access.
+- Admin provisioning.
+- Dashboard shell.
+
+Deliver working files and installation instructions.
+
+## Phase 2 — Swiss Ephemeris
+
+Build:
+
+- Ephemeris engine.
+- Location service.
+- Panchang calculations.
+- Exact event boundaries.
+- Planetary calculations.
+- Timezone conversion.
+- Automated astronomy tests.
+
+Do not proceed until the calculation tests pass.
+
+## Phase 3 — Astrology and numerology
+
+Build:
+
+- Transit engine.
+- House engine.
+- Dignity engine.
+- Scoring engine.
+- Interpretation engine.
+- Remedy engine.
+- Numerology engine.
+- Rule configuration files.
+
+Provide sample calculation results with their underlying rule explanations.
+
+## Phase 4 — Content engine
+
+Build:
+
+- Phrase bank.
+- Hindi sentence generation.
+- English sentence generation.
+- Deterministic shuffler.
+- History database.
+- Uniqueness engine.
+- Caption engine.
+- Article engine.
+- Script editor.
+
+Demonstrate duplicate rejection with automated tests.
+
+## Phase 5 — Voice and video
+
+Build:
+
+- TTS providers.
+- Audio management.
+- Subtitle system.
+- Pillow composition.
+- FFmpeg renderer.
+- Visual theme system.
+- Render validation.
+- Background jobs.
+- Progress tracking.
+
+Produce actual test MP4 files.
+
+## Phase 6 — Complete dashboard
+
+Build every dashboard page.
+
+Connect every button to a functioning backend endpoint.
+
+Implement responsive desktop, tablet and mobile layouts.
+
+## Phase 7 — Automation and export
+
+Build:
+
+- Celery scheduler.
+- Daily generation.
+- Job retries.
+- Batch rendering.
+- ZIP exports.
+- Caption CSVs.
+- Publishing calendar.
+
+## Phase 8 — Production hardening
+
+Build:
+
+- Security tests.
+- Load tests.
+- Error handling.
+- Logging.
+- Monitoring.
+- Backups.
+- Deployment.
+- Recovery procedures.
+- Final acceptance report.
+
+---
+
+# PART 22 — HOW YOU MUST RESPOND DURING DEVELOPMENT
+
+For every implementation phase:
+
+1. Explain the architecture briefly.
+2. List all files being created or modified.
+3. Generate complete working source code.
+4. Include exact installation commands.
+5. Include database migration commands.
+6. Include testing commands.
+7. Verify imports and dependencies.
+8. Explain how to test the functionality.
+9. Identify actual limitations.
+10. Provide a completion checklist.
+
+Do not replace source code with pseudocode.
+
+Do not omit files because the response is getting long.
+
+If the project exceeds the available response capacity, divide the implementation into smaller deliverables and continue without losing the established architecture.
+
+Maintain consistent interfaces between all modules.
+
+Do not change previously established database schemas or API contracts without explaining and implementing the necessary migration.
+
+Never claim that a phase is complete without providing its implementation and verification results.
+
+---
+
+# FINAL DEVELOPMENT COMMAND
+
+Begin with **PHASE 1 — PROJECT FOUNDATION**.
+
+First, inspect the available Google AI Studio development environment and determine whether it supports the required backend execution, terminal access, filesystem, persistent database and deployment workflow.
+
+If an external backend is required, create the backend as a separately deployable service and configure the frontend to communicate with it through environment-based API URLs.
+
+Build the actual project files, not just a textual explanation.
+
+Start by delivering:
+
+1. Exact project folder structure.
+2. Complete backend foundation.
+3. Complete React frontend foundation.
+4. PostgreSQL database configuration.
+5. Redis and Celery configuration.
+6. Authentication and role permissions.
+7. Database models and initial migrations.
+8. Docker Compose.
+9. Admin provisioning.
+10. Installation and verification instructions.
+
+After Phase 1 is implemented and verified, proceed to Phase 2.
+
+**The final objective is a genuinely deployable Dashamarg Astrology Content Factory capable of producing accurate, reproducible, original, professionally rendered daily astrology content without any LLM API dependency.**
